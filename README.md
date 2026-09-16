@@ -41,8 +41,8 @@ The formalization proves both directions:
 - **Converse** (`transformerK_eq_of_permute`): parameters that agree up to per-layer
   head permutations compute the same network on every input.
 
-Together these exhibit the per-layer head permutations as exactly the symmetry group of
-the realization map. The dimension threshold is linear in both `L` and `k`; for
+Together these characterize the fibers over generic parameters as precisely the
+per-layer head-permutation orbits. The dimension threshold is linear in both `L` and `k`; for
 `k = 1` it reads `d ≥ L + 1`.
 
 The public Lean declaration is:
@@ -138,6 +138,9 @@ The axiom check confirms that `identifiability`, `identifiability_perm`, and
 Lean and Mathlib are pinned to `v4.30.0` in `lean-toolchain` and `lake-manifest.json`.
 
 ## Citation
+
+For the Palomar submission draft, see
+[`PALOMAR.md`](PALOMAR.md).
 
 ```bibtex
 @misc{henry2026identifiabilitykheads,

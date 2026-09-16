@@ -1,0 +1,88 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Identifiability of attention-only transformers"
+  description: >-
+    Generic identifiability of causal attention-only transformers with additive
+    skip connections and k heads per layer. For L >= 1, k >= 1, sequence length
+    r + 1 with r >= 2, and d >= max(2, k*L + 1), the input-output function
+    determines almost every tuple of merged head matrices among all tuples of
+    the same architecture, up to head permutations within each layer.
+    The converse invariance under these permutations is also formalized.
+  authors:
+    - "Nathan W. Henry"
+  license: "Apache-2.0"
+  responsible_maintainers: []
+# This repository contains the substantive proof development, not a thin wrapper.
+classification:
+  arxiv: ["cs.LG"]
+  msc2020: ["68T07"]
+sources:
+  - title: "Generic fibers of multi-head and multi-layer attention-only transformers"
+    type: "original-proof"
+    relationship: "other"
+    authors: ["Nathan W. Henry"]
+    note: >-
+      An original result presented as a Lean formalization, with no accompanying
+      preprint or separate written proof. Novelty relative to the literature
+      has not been established.
+  - title: "Geometry of Lightning Self-Attention: Identifiability and Dimension"
+    type: "paper"
+    relationship: "other"
+    authors: ["Nathan W. Henry", "Giovanni Luca Marchetti", "Kathlén Kohn"]
+    id: "https://arxiv.org/abs/2408.17221"
+    note: >-
+      This paper inspired Claude’s proof development. It is cited as intellectual
+      provenance; the submitted result concerns causal softmax attention with
+      skip connections and multiple heads, rather than lightning attention.
+related_formalizations:
+  - id: "https://github.com/nathanwhenry1/attention_only_transformer_identifiability"
+    relationship: builds-on
+    note: >-
+      Nathan W. Henry’s single-head formalization is included in full and
+      supplies the foundations for the multi-head proof. The reused revision
+      is not recorded in the README.
+status:
+  scope: >-
+    The compared results are generic identifiability up to per-layer head
+    permutations and the converse permutation invariance. The model parameters
+    are merged matrices (V, A), not separate Q, K, O, V factors. Architecture
+    dimensions are fixed. There are no biases, positional encodings, layer
+    normalization, or feed-forward layers. Equality is on every real input;
+    no finite-sample or computational recovery guarantee is claimed. The
+    forward theorem asserts a null exceptional set, not identification of
+    exceptional parameters or an explicit algebraic description of that set.
+  # Counts below exclude the two intentional Challenge.lean statement holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["Claude Fable 5"]
+      framework: "n/a"
+      tool_setup: "none"
+  notes: >-
+    Autonomous Lean proof development extending the included single-head
+    formalization to multiple heads and layers, inspired by arXiv:2408.17221.
+fidelity:
+  divergences: >-
+    There is no separate written proof of the submitted result. The cited paper
+    is inspiration; its lightning-attention results concern a different model.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+alignment:
+  namespace: TransformerIdentifiability
+  statements:
+    - source: "original result"
+      lean: TransformerIdentifiability.identifiability_perm
+      module: AnyLayerIdentifiabilityProof.Identifiability
+      status: proved
+      note: Generic identifiability of merged head matrices up to per-layer permutations.
+    - source: "original result"
+      lean: TransformerIdentifiability.transformerK_eq_of_permute
+      module: AnyLayerIdentifiabilityProof.Identifiability
+      status: proved
+      note: Per-layer head permutations preserve the input-output function for all parameters.
