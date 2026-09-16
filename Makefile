@@ -4,7 +4,7 @@ build:
 	lake build
 
 audit:
-	python3 scripts/check_no_placeholders.py AnyLayerIdentifiabilityProof AnyLayerIdentifiabilityProof.lean --json source-audit.json
+	python3 scripts/check_no_placeholders.py AnyLayerIdentifiabilityProof AnyLayerIdentifiabilityProof.lean Solution.lean --json source-audit.json
 
 imports:
 	python3 scripts/check_local_imports.py . AnyLayerIdentifiabilityProof

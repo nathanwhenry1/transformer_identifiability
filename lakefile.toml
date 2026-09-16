@@ -1,7 +1,7 @@
 name = "AnyLayerIdentifiabilityProof"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["AnyLayerIdentifiabilityProof"]
+defaultTargets = ["AnyLayerIdentifiabilityProof", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -16,3 +16,11 @@ rev = "v4.30.0"
 
 [[lean_lib]]
 name = "AnyLayerIdentifiabilityProof"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
